@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Icônes : Lucide (https://lucide.dev), licence ISC -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La cybersécurité pour les agents des collectivités : le guide animé</title>
+<meta name="description" content="Guide animé pour les agents des collectivités : mots de passe, hameçonnage, rançongiciel, que faire en cas d'incident. D'après Cybermalveillance.gouv.fr et l'ANSSI.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://shamsetdean.github.io/cybersecurite/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://shamsetdean.github.io/cybersecurite/">
+<meta property="og:title" content="La cybersécurité pour les agents des collectivités : le guide animé">
+<meta property="og:description" content="Mots de passe, hameçonnage, rançongiciel : les bons réflexes. Tout est sourcé, rien n'est inventé.">
+<meta property="og:image" content="https://shamsetdean.github.io/cybersecurite/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La cybersécurité pour les agents, guide animé, avec une enveloppe et un hameçon dorés">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="La cybersécurité pour les agents des collectivités : le guide animé">
+<meta name="twitter:description" content="Mots de passe, hameçonnage, rançongiciel : les bons réflexes. Tout est sourcé, rien n'est inventé.">
+<meta name="twitter:image" content="https://shamsetdean.github.io/cybersecurite/og-image.png">
+<style>
+  :root{
+    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
+    --navh:52px; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+  a{color:var(--teal)}
+  img,svg{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  svg.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  section[id],footer[id]{scroll-margin-top:calc(var(--navh) + 8px)}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .right button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip:focus{top:12px}
+  .hint-kbd{font-size:.82rem;color:var(--muted);margin-top:10px}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--teal));z-index:60}
+
+  /* Navigation */
+  nav{position:sticky;top:0;height:var(--navh);background:rgba(251,248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:50}
+  nav .wrap{height:100%;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;font-size:.88rem;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .3s}
+  nav a:hover,nav a.active{color:var(--ink)}
+  nav a.active::after,nav a:hover::after{width:100%}
+
+  /* Hero */
+  header.hero{min-height:92vh;display:flex;flex-wrap:wrap;align-content:center;align-items:center;position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:80px 0}
+  .hero .wrap{position:relative;z-index:2;flex:1 1 100%;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;width:100%}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shield-box{display:none}}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:20px 0 16px}
+  .hero h1 .typed{color:var(--gold);border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .hero p{max-width:560px;font-size:1.12rem;opacity:.9}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--white);padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(228,87,46,.35)}
+  .hero .btn{margin-top:30px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .brand{position:absolute;top:22px;left:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;opacity:0;animation:slidein .5s .1s ease forwards}
+  .brand-mark{width:38px;height:38px;transition:transform .4s}
+  .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+  .brand span{display:flex;flex-direction:column;line-height:1.05}
+  .brand b{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.02em}
+  .brand small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  @media(max-width:860px){.brand{position:relative;top:auto;left:auto;margin:0 24px 18px}}
+  .socials{position:absolute;top:24px;right:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100% - 48px)}
+  .socials a{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--paper);text-decoration:none;border:1px solid rgba(251,248,241,.22);padding:6px 12px;border-radius:999px;opacity:0;animation:slidein .5s ease forwards;transition:background .25s,border-color .25s,transform .25s,color .25s}
+  .socials a svg.ico{width:14px;height:14px;transition:transform .4s}
+  .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  .socials a:hover svg.ico{transform:scale(1.2) rotate(-8deg)}
+  .socials a:nth-of-type(1){animation-delay:.2s}.socials a:nth-of-type(2){animation-delay:.3s}.socials a:nth-of-type(3){animation-delay:.4s}.socials a:nth-of-type(4){animation-delay:.5s}.socials a:nth-of-type(5){animation-delay:.6s}
+  @keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){.socials{position:relative;top:auto;right:auto;justify-content:flex-start;padding:0 24px;margin-bottom:24px;max-width:none}}
+  .bits{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .bit{position:absolute;top:-40px;font-family:"Courier New",monospace;color:var(--teal);opacity:.3;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  .shield-box{display:flex;justify-content:center}
+  .shield{width:100%;max-width:320px;animation:float 5s ease-in-out infinite}
+  .shield .draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.4s .3s ease forwards}
+  .shield .lock{transform-origin:100px 125px;animation:pop .6s 2.2s both cubic-bezier(.3,1.6,.6,1)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(251,248,241,.5);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+  /* Sections */
+  section{padding:96px 0;border-bottom:1px solid var(--soft);position:relative}
+  section:nth-of-type(even){background:#f5f1e6}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  section h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:8px 0 16px}
+  .lead{font-size:1.08rem;color:var(--muted);max-width:740px}
+  .ref{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink)}
+  .grid{display:grid;gap:18px;margin-top:36px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.g3,.g2{grid-template-columns:1fr}section{padding:70px 0}}
+
+  /* Apparition échelonnée */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  .reveal.on{opacity:1;transform:none}
+
+  /* Frise */
+  .tl{background:var(--white);border-radius:var(--radius);padding:24px;border-top:6px solid var(--c,var(--teal));box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .tl .yr{font-family:Georgia,serif;font-size:2.2rem;color:var(--c,var(--teal));line-height:1}
+  .tl b{display:block;margin:10px 0 6px}
+
+  /* Inclinaison au survol */
+  .tilt{transition:transform .2s ease;transform-style:preserve-3d;will-change:transform}
+
+  /* Détecteur */
+  .chip{background:var(--white);border:2px solid var(--soft);border-radius:14px;padding:18px;cursor:pointer;font-weight:600;transition:border-color .25s,background .25s,transform .25s;user-select:none;height:100%}
+  .chip .who{display:inline-block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;display:block}
+  .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .chip .ans{display:block;font-weight:400;font-size:.9rem;margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:all .4s}
+  .chip.open .ans{max-height:160px;opacity:1;margin-top:10px}
+  .chip.yes.open{border-color:var(--teal);background:#e8f6f4}
+  .chip.no.open{border-color:var(--gold);background:#fdf3de}
+  .chip.open{animation:shake .4s}
+  @keyframes shake{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+
+  /* Cartes retournables : hauteur commune, pas de débordement */
+  .flip{perspective:1000px;cursor:pointer;min-height:240px}
+  .flip-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip.turned .flip-in{transform:rotateY(180deg)}
+  .face{grid-area:1/1;border-radius:var(--radius);padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:var(--ink);color:var(--paper)}
+  .front .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1}
+  .front h3{font-size:1.25rem;margin-top:10px}
+  .front small{opacity:.6;margin-top:12px;display:flex;align-items:center;gap:6px}
+  .back{background:var(--teal);color:var(--white);transform:rotateY(180deg);font-size:.95rem}
+
+  /* Check-list */
+  .check{display:grid;gap:12px;margin-top:34px}
+  .item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:14px;padding:18px 20px;cursor:pointer;border:2px solid transparent;transition:border-color .25s,transform .25s}
+  .item:hover{border-color:var(--soft);transform:translateX(6px)}
+  .box{width:30px;height:30px;margin-top:2px;border:2.5px solid var(--ink);border-radius:8px;flex:none;display:grid;place-items:center;transition:all .25s}
+  .box svg{width:18px;height:18px;stroke:var(--white);stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+  .item.done .box{background:var(--teal);border-color:var(--teal);transform:scale(1.1)}
+  .item.done .box svg{stroke-dashoffset:0}
+  .item.done h3{text-decoration:line-through;text-decoration-color:var(--teal)}
+  .item h3{font-family:inherit;font-size:1.04rem}
+  .item p{font-size:.92rem;color:var(--muted)}
+  .meter{margin-top:24px;background:var(--soft);border-radius:999px;height:16px;overflow:hidden}
+  .meter div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s;background-size:200% 100%;animation:shine 3s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .meter-label{font-weight:700;margin-top:8px}
+
+  /* Cartes génériques */
+  .card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .card h3{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:1.2rem}
+  .card h3 .ico{color:var(--accent)}
+  .list{list-style:none}
+  .list li{padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--soft)}
+  .list li:last-child{border:none}
+  .list li::before{content:"";position:absolute;left:4px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+  /* Orbite DPO */
+  .orbit-zone{display:flex;align-items:center;justify-content:center;height:100%;padding:40px 0;overflow:hidden}
+  .orbit{position:relative;width:min(calc(100% - 100px),320px);aspect-ratio:1}
+  .orbit .track{position:absolute;inset:12%;border:2px dashed rgba(20,33,61,.18);border-radius:50%}
+  .orbit .core{position:absolute;inset:33%;border-radius:50%;background:var(--accent);color:var(--white);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.4)}100%{box-shadow:0 0 0 26px rgba(228,87,46,0)}}
+  .ring{position:absolute;inset:0;animation:spin 32s linear infinite}
+  .sat{position:absolute;width:0;height:0;animation:spin 32s linear infinite reverse}
+  .sat span{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .types .type{background:var(--soft);border-radius:14px;padding:18px;height:100%}
+  .type b{display:block;color:var(--accent);margin-bottom:4px}
+  .warn{margin-top:22px;background:#fdf3de;border-left:6px solid var(--gold);padding:18px 20px;border-radius:10px}
+
+  /* Parcours pour devenir DPO */
+  .path{position:relative;margin-top:40px;padding-left:56px}
+  .path .line{position:absolute;left:21px;top:10px;bottom:10px;width:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+  .path .line i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--teal),var(--gold),var(--accent));transition:height .2s linear}
+  .step{position:relative;background:var(--white);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,33,61,.06)}
+  .step:last-child{margin-bottom:0}
+  .step .dot{position:absolute;left:-48px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--white);border:3px solid var(--soft);display:grid;place-items:center;font-weight:800;font-size:.9rem;transition:all .4s}
+  .step.lit .dot{background:var(--teal);border-color:var(--teal);color:var(--white);transform:scale(1.12)}
+  .step h3{font-size:1.15rem;margin-bottom:6px}
+  .bars{display:grid;gap:10px;margin-top:14px}
+  .bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+  @media(max-width:520px){.bar{grid-template-columns:100px 1fr 44px}}
+  .bar .track2{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar b{text-align:right}
+
+  /* Jeu peut / ne peut pas */
+  .game{margin-top:34px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.9rem}
+  .stmt{font-family:Georgia,serif;font-size:1.35rem;margin:20px 0;min-height:3.4em;display:flex;align-items:center;transition:opacity .25s,transform .25s}
+  .stmt.out{opacity:0;transform:translateX(-30px)}
+  .game-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gbtn{border:none;border-radius:12px;padding:16px;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+  .gbtn:hover:not([disabled]){transform:translateY(-2px)}
+  .gbtn[disabled]{opacity:.55;cursor:default}
+  .gbtn.can{background:#e8f6f4;color:#0f6b61}
+  .gbtn.cannot{background:#fde8e2;color:#a23a1b}
+  .gfeed{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .gfeed.show{display:block;animation:fadeup .35s}
+  @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+  .piles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:640px){.piles,.game-btns{grid-template-columns:1fr}}
+  .pile{border-radius:14px;padding:16px;min-height:80px}
+  .pile h4{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .pile.can{background:#e8f6f4} .pile.cannot{background:#fde8e2}
+  .pile div{font-size:.86rem;padding:6px 0;border-bottom:1px dashed rgba(20,33,61,.12);animation:fadeup .4s}
+
+  /* Droits */
+  .rights{margin-top:30px;display:grid;gap:10px}
+  .right{background:var(--white);border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .3s}
+  .right.open{border-color:var(--teal)}
+  .right button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:18px 22px;font-weight:700}
+  .right .plus{transition:transform .3s;font-size:1.5rem;line-height:1;color:var(--accent)}
+  .right.open .plus{transform:rotate(45deg)}
+  .right .body{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 22px;color:var(--muted)}
+  .right.open .body{max-height:240px;padding-bottom:18px}
+  .delay{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .delay .pill{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700}
+  .delay .pill.alt{background:var(--gold);color:var(--ink)}
+
+  /* Chrono 72 h */
+  .alarm{margin-top:34px;background:var(--ink);color:var(--paper);border-radius:22px;padding:34px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+  @media(max-width:720px){.alarm{grid-template-columns:1fr;text-align:center}.alarm .steps3{text-align:left}}
+  .clock{width:190px;height:190px;margin:0 auto;position:relative}
+  .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .clock .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:2.3rem;color:var(--gold)}
+  .alarm.ringing .clock{animation:shake .3s 3}
+  .steps3{display:grid;gap:10px;margin:16px 0}
+  .steps3 div{background:rgba(255,255,255,.08);padding:12px 14px;border-radius:10px}
+  .alarm .ref{background:rgba(255,255,255,.12);color:inherit}
+
+  /* Sanctions */
+  .lvl{border-radius:var(--radius);padding:24px;color:var(--white);height:100%}
+  .lvl .big{font-family:Georgia,serif;font-size:2.1rem;display:block;line-height:1.1;margin-bottom:8px}
+  .counter{font-variant-numeric:tabular-nums}
+
+  /* Quiz */
+  .quiz{margin-top:30px;background:var(--white);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(20,33,61,.08);position:relative;overflow:hidden}
+  .q-head{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:.9rem}
+  .q-bar{height:6px;background:var(--soft);border-radius:999px;margin-top:10px;overflow:hidden}
+  .q-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+  .q-text{font-family:Georgia,serif;font-size:1.4rem;margin:18px 0 20px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--paper);border:2px solid var(--soft);border-radius:12px;padding:14px 16px;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+  .opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(4px)}
+  .opt.good{background:#e8f6f4;border-color:var(--teal)}
+  .opt.bad{background:#fde8e2;border-color:var(--accent);animation:shake .3s 2}
+  .explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .explain.show{display:block;animation:fadeup .35s}
+  .quiz .btn{margin-top:18px}
+  .score{text-align:center}
+  .score .big{font-family:Georgia,serif;font-size:4rem;color:var(--accent)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;animation:drop 2.6s ease-in forwards;pointer-events:none}
+  @keyframes drop{to{transform:translateY(520px) rotate(720deg);opacity:0}}
+
+  /* Pied de page */
+  footer{background:var(--ink);color:var(--paper);padding:80px 0 40px}
+  footer h2{font-size:1.9rem;margin-bottom:20px}
+  footer ol{padding-left:22px;display:grid;gap:10px;font-size:.9rem}
+  footer a{color:var(--gold);word-break:break-all}
+  .legal{margin-top:50px;padding-top:18px;border-top:1px solid rgba(251,248,241,.12);font-size:.78rem;opacity:.65;transition:opacity .3s}
+  .legal:hover,.legal[open]{opacity:.9}
+  .legal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::after{content:"+";font-size:1rem;line-height:1;transition:transform .3s}
+  .legal[open] summary::after{transform:rotate(45deg)}
+  .legal-body{margin-top:12px;display:grid;gap:8px;max-width:820px;line-height:1.55;animation:fadeup .35s}
+  .legal-body a{word-break:normal}
+  .legal-ref{opacity:.7;font-style:italic}
+  .bottom{margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;opacity:.7}
+  #toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--white);border:none;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:all .3s;z-index:55}
+  #toTop.show{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .shield .draw{stroke-dashoffset:0}
+  }
+
+  .hero-ico .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 2.4s .3s ease forwards}
+  .hero-ico .pop{transform-box:fill-box;transform-origin:center;animation:pop .6s 1.8s both cubic-bezier(.3,1.6,.6,1)}
+  .hero-ico .float2{animation:float 3s ease-in-out infinite}
+
+  .hero-ico .swing{transform-origin:32px 0;animation:swing 3s ease-in-out infinite}
+  .hero-ico .bob{animation:float 4s ease-in-out infinite}
+  @keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .pw{margin-top:28px;background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07)}
+  .pw h3{font-size:1.25rem}
+  .pw input{width:100%;margin-top:14px;font:inherit;font-size:1.1rem;padding:14px 16px;border-radius:12px;border:2px solid var(--soft);background:var(--paper)}
+  .pw-bar{height:12px;background:var(--soft);border-radius:999px;margin:14px 0 10px;overflow:hidden}
+  .pw-bar i{display:block;height:100%;width:0;border-radius:999px;transition:width .4s,background .4s}
+  .mail{margin-top:30px;background:var(--white);border-radius:18px;box-shadow:0 10px 30px rgba(20,33,61,.08);overflow:hidden}
+  .mail-head{background:var(--ink);color:var(--paper);padding:18px 22px;display:grid;gap:8px;font-size:.95rem}
+  .mail-body{padding:22px;display:grid;gap:10px}
+  .hs{cursor:pointer;border-radius:8px;padding:4px 8px;margin:-4px -8px;transition:background .2s,box-shadow .2s;outline-offset:2px}
+  .hs:hover{background:rgba(243,167,18,.14)}
+  .hs.found{background:#fde8e2;box-shadow:inset 0 0 0 2px var(--accent);animation:fadeup .3s}
+  .mail-head .hs.found{background:rgba(228,87,46,.35)}
+  .fake-link{color:#2c5cc5;text-decoration:underline}
+  .mail-score{margin-top:16px;font-weight:700}
+  .mail-score div{display:grid;gap:8px;margin-top:10px;font-weight:400}
+  .mail-score div p{background:var(--white);border-left:5px solid var(--accent);padding:10px 14px;border-radius:8px;animation:fadeup .35s}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#bases">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <a class="brand" href="#" aria-label="CYBER et collectivités, haut de page"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbf8f1" fill-opacity=".08" stroke="rgba(251,248,241,.25)"/><path d="M32 6 V22" stroke="#f3a712" stroke-width="2.6" stroke-linecap="round"/><path d="M32 22 v8 a5 5 0 0 1 -10 0" fill="none" stroke="#f3a712" stroke-width="3" stroke-linecap="round"/><rect x="12" y="36" width="40" height="22" rx="3" fill="none" stroke="#f3a712" stroke-width="3.2" stroke-linejoin="round"/><path d="M12.5 37.5 L32 50 L51.5 37.5" fill="none" stroke="#f3a712" stroke-width="3" stroke-linejoin="round"/></svg><span><b>CYBER</b><small>Collectivités</small></span></a>
+  <div class="socials" aria-label="Réseaux sociaux">
+    <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></svg>LinkedIn</a>
+    <a href="https://github.com/shamsetdean" target="_blank" rel="noopener" aria-label="GitHub (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg>GitHub</a>
+    <a href="https://x.com/shamsetdean" target="_blank" rel="noopener" aria-label="X (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>X</a>
+    <a href="https://www.instagram.com/shamsetdean" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" /></svg>Instagram</a>
+    <a href="https://www.facebook.com/shamsetdean" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>Facebook</a>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Guide animé pour les collectivités territoriales</span>
+      <h1><span class="sr-only">La cybersécurité pour les agents des collectivités, expliquée simplement</span><span aria-hidden="true">La cybersécurité,<br><span class="typed" id="typed"></span></span></h1>
+      <p>Mots de passe, messages piégés, rançongiciel : les bons réflexes au quotidien, et que faire si l'attaque arrive. Chaque point renvoie aux recommandations officielles.</p>
+      <a class="btn" href="#bases">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Commencer la visite
+      </a>
+    </div>
+    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><g class="swing"><path d="M32 0 V20" stroke="#f3a712" stroke-width="1.6" stroke-linecap="round"/><path d="M32 20 v9 a5.5 5.5 0 0 1 -11 0 l3 2" fill="none" stroke="#f3a712" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="bob"><rect class="draw" x="10" y="36" width="44" height="24" rx="3" fill="#183a52" stroke="#f3a712" stroke-width="2.2" stroke-linejoin="round"/><path class="draw" d="M10.5 37.5 L32 51 L53.5 37.5" fill="none" stroke="#f3a712" stroke-width="2.2" stroke-linejoin="round"/><g class="pop"><circle cx="50" cy="38" r="6" fill="#e4572e"/><path d="M50 35 v3.5" stroke="#fbf8f1" stroke-width="1.8" stroke-linecap="round"/><circle cx="50" cy="41" r=".9" fill="#fbf8f1"/></g></g></svg></div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<nav><div class="wrap"><a href="#bases">Les menaces</a><a href="#motsdepasse">Mots de passe</a><a href="#hameconnage">Hameçonnage</a><a href="#reflexes">Bons réflexes</a><a href="#incident">En cas d'attaque</a><a href="#contacts">Contacts</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a href="#mentions">Mentions légales</a></div></nav>
+
+<section id="bases"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 1</span>
+    <h2>Pourquoi les agents sont en première ligne</h2>
+    <p class="lead">Selon Cybermalveillance.gouv.fr et l'Association des maires de France, la plupart des attaques ciblent l'humain, et nombre d'entre elles auraient pu être évitées avec une sensibilisation efficace et de bonnes pratiques au quotidien. Les menaces les plus fréquentes pour les collectivités restent l'hameçonnage, le rançongiciel, le piratage de comptes, la violation de données et les virus.</p>
+    <span class="ref">Guide Cybermalveillance.gouv.fr et AMF pour les collectivités</span>
+  </div>
+  <div class="grid g3">
+    <div class="tl reveal tilt" style="--c:var(--teal)"><div class="yr">Hameçonnage</div><b>Le piège du message</b><p>Un message se fait passer pour un tiers de confiance pour obtenir des identifiants, des mots de passe ou des données bancaires.</p><span class="ref">Cybermalveillance.gouv.fr</span></div>
+    <div class="tl reveal tilt" style="--c:var(--gold);--d:.12s"><div class="yr">Rançongiciel</div><b>Les données en otage</b><p>Un logiciel malveillant bloque l'accès au système, chiffre ou copie les données et réclame une rançon.</p><span class="ref">Cybermalveillance.gouv.fr</span></div>
+    <div class="tl reveal tilt" style="--c:var(--accent);--d:.24s"><div class="yr">17Cyber</div><b>Le réflexe en cas d'attaque</b><p>Un service public gratuit, disponible 24 h sur 24 et 7 jours sur 7, proposé par la Gendarmerie, la Police et Cybermalveillance.gouv.fr.</p><span class="ref">Gendarmerie nationale</span></div>
+  </div>
+</div></section>
+<section id="motsdepasse"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 2</span>
+    <h2>Les mots de passe</h2>
+    <p class="lead">Cybermalveillance.gouv.fr publie dix conseils pour gérer ses mots de passe. Cochez ceux que vous appliquez déjà.</p>
+    <span class="ref">Cybermalveillance.gouv.fr, mémo « 10 conseils pour gérer vos mots de passe »</span>
+  </div>
+  <div class="check" id="check">
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Un mot de passe différent pour chaque service</h3><p>Si un compte est piraté, les autres restent protégés.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Un mot de passe long et complexe</h3><p>Il combine différents types de caractères.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Rien de facile à deviner</h3><p>Pas de prénom, de date de naissance ou de nom de la commune.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Un gestionnaire de mots de passe</h3><p>Un outil dédié pour les stocker et les générer.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Changer au moindre soupçon</h3><p>Dès qu'un compte semble compromis, le mot de passe est remplacé.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Ne jamais le communiquer</h3><p>Ni à un collègue, ni à un prétendu technicien.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Pas de saisie sur un poste partagé</h3><p>Éviter de taper ses mots de passe sur un appareil utilisé par plusieurs personnes.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>La double authentification activée</h3><p>Dès que le service la propose.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Les mots de passe par défaut modifiés</h3><p>Ceux fournis à l'installation d'un service ou d'un appareil.</p></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Une messagerie très bien protégée</h3><p>C'est souvent la clé qui permet de réinitialiser tous les autres comptes.</p></div></div>
+  </div>
+  <div class="meter"><div id="meterBar"></div></div>
+  <p class="meter-label" id="meterLabel" aria-live="polite">0 % de la check-list cochée</p>
+  <div class="pw reveal">
+    <h3>Testez la longueur et la variété d'un exemple</h3>
+    <p class="hint-kbd">Ne tapez jamais un vrai mot de passe dans un site, même celui-ci. Rien n'est envoyé : le calcul se fait dans votre navigateur.</p>
+    <input id="pwIn" type="text" autocomplete="off" spellcheck="false" placeholder="Exemple : ChevalCorrectAgrafe!2026" aria-label="Exemple de mot de passe à tester">
+    <div class="pw-bar"><i id="pwBar"></i></div>
+    <p id="pwOut" aria-live="polite">Tapez un exemple pour voir le résultat.</p>
+  </div>
+</div></section>
+<section id="hameconnage"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 3</span>
+    <h2>Démasquez l'hameçonnage</h2>
+    <p class="lead">Cybermalveillance.gouv.fr liste sept points de contrôle qui doivent alerter. Ce faux courriel en cache six : cliquez sur chaque élément suspect pour le repérer.</p>
+    <span class="ref">Cybermalveillance.gouv.fr, mémo « L'hameçonnage »</span>
+  </div>
+  <div class="mail reveal">
+    <div class="mail-head">
+      <div class="hs" data-i="0" tabindex="0" role="button"><b>De :</b> Service informatique Mairie &lt;support@mairie-securite-maj.com&gt;</div>
+      <div class="hs" data-i="1" tabindex="0" role="button"><b>Objet :</b> URGENT !!! Votre compte sera SUPPRIMÉ</div>
+    </div>
+    <div class="mail-body">
+      <p>Bonjour,</p>
+      <p class="hs" data-i="2" tabindex="0" role="button">Votre boîte mail sera <b>définitivement bloquée dans 2 heures</b> si vous ne réagissez pas.</p>
+      <p class="hs" data-i="3" tabindex="0" role="button">Pour eviter la suppresion, veuillez confirmé vos identifiant.</p>
+      <p><span class="hs fake-link" data-i="4" tabindex="0" role="button">Cliquez ici pour valider votre compte</span></p>
+      <p class="hs" data-i="5" tabindex="0" role="button">Pièce jointe : <u>formulaire_validation.zip</u></p>
+    </div>
+  </div>
+  <div class="mail-score reveal"><span id="hsCount">0 / 6 indices trouvés</span><div id="hsList" aria-live="polite"></div></div>
+  <div class="warn reveal"><b>Le bon réflexe :</b> ne jamais transmettre d'information sensible à la suite d'un message ou d'un appel. En cas de doute, contacter directement l'organisme concerné, par un moyen que vous connaissez déjà.</div>
+</div></section>
+<section id="reflexes"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 4</span>
+    <h2>Bon ou mauvais réflexe ?</h2>
+    <p class="lead">Dix situations du quotidien d'un agent. Bon réflexe, ou mauvais ?</p>
+  </div>
+  <div class="game reveal" id="game">
+    <div class="game-top"><span id="gCount">Affirmation 1 sur 10</span><span id="gScore">Bonnes réponses : 0</span></div>
+    <div class="stmt" id="gStmt" aria-live="polite"></div>
+    <div class="game-btns" role="group" aria-label="Votre réponse">
+      <button class="gbtn can" data-v="1"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Bon réflexe</button>
+      <button class="gbtn cannot" data-v="0"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Mauvais réflexe</button>
+    </div>
+    <div class="gfeed" id="gFeed" aria-live="polite"></div>
+    <button class="btn" id="gNext" style="display:none;margin-top:16px">Suivante</button>
+    <div class="piles">
+      <div class="pile can"><h4>Bon réflexe</h4><div id="pileCan"></div></div>
+      <div class="pile cannot"><h4>Mauvais réflexe</h4><div id="pileCannot"></div></div>
+    </div>
+  </div>
+</div></section>
+<section id="incident"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 5</span>
+    <h2>En cas de rançongiciel : les étapes</h2>
+    <p class="lead">Un écran annonce que les fichiers sont chiffrés et réclame une rançon. Faites défiler : les étapes s'allument dans l'ordre recommandé par Cybermalveillance.gouv.fr et l'ANSSI.</p>
+  </div>
+  <div class="path" id="path">
+    <div class="line"><i id="pathFill"></i></div>
+    <div class="step reveal"><div class="dot">1</div><h3>Débrancher</h3><p>Débrancher la machine d'internet et du réseau local, et ne plus connecter aucun appareil au réseau.</p><span class="ref">Cybermalveillance.gouv.fr ; ANSSI</span></div>
+    <div class="step reveal"><div class="dot">2</div><h3>Alerter</h3><p>Prévenir immédiatement le service informatique ou un prestataire, que l'on peut trouver parmi ceux référencés par Cybermalveillance.gouv.fr.</p><span class="ref">Cybermalveillance.gouv.fr ; ANSSI</span></div>
+    <div class="step reveal"><div class="dot">3</div><h3>Ne pas payer</h3><p>Ne pas payer la rançon.</p><span class="ref">Cybermalveillance.gouv.fr</span></div>
+    <div class="step reveal"><div class="dot">4</div><h3>Conserver les preuves</h3><p>Le message de demande de rançon, les fichiers chiffrés, tout ce qui permet d'établir l'infraction.</p><span class="ref">Justice.fr</span></div>
+    <div class="step reveal"><div class="dot">5</div><h3>Demander de l'aide et porter plainte</h3><p>17Cyber.gouv.fr oriente la victime, donne des conseils et permet d'engager les démarches de plainte, 24 h sur 24.</p><span class="ref">Gendarmerie nationale ; Cybermalveillance.gouv.fr</span></div>
+    <div class="step reveal"><div class="dot">6</div><h3>Notifier la CNIL si des données personnelles sont touchées</h3><p>Une violation de données personnelles se notifie à la CNIL dans les meilleurs délais et, si possible, 72 heures au plus tard après en avoir pris connaissance, sauf absence de risque pour les personnes.</p><span class="ref">RGPD, art. 33</span></div>
+  </div>
+</div></section>
+<section id="contacts"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 6</span>
+    <h2>Les contacts utiles</h2>
+    <p class="lead">Les services publics à connaître. Ouvrez les rubriques.</p>
+  </div>
+  <div class="rights">
+    <div class="right reveal"><button>17Cyber.gouv.fr<span class="plus">+</span></button><div class="body">Service public d'assistance en ligne gratuit, 24 h sur 24 et 7 jours sur 7, de la Gendarmerie, de la Police et de Cybermalveillance.gouv.fr : conseils, mise en relation, démarches de plainte. <span class="ref">Gendarmerie nationale</span></div></div>
+    <div class="right reveal"><button>Cybermalveillance.gouv.fr<span class="plus">+</span></button><div class="body">Le dispositif national d'assistance aux victimes et de prévention. Il référence des prestataires capables d'intervenir et publie un kit de sensibilisation gratuit. <span class="ref">Cybermalveillance.gouv.fr</span></div></div>
+    <div class="right reveal"><button>Signal Spam et le 33700<span class="plus">+</span></button><div class="body">Pour signaler un courriel frauduleux (signal-spam.fr) ou un SMS frauduleux (en le transférant au 33700). <span class="ref">Cybermalveillance.gouv.fr</span></div></div>
+    <div class="right reveal"><button>Phishing Initiative<span class="plus">+</span></button><div class="body">Pour signaler l'adresse d'un site d'hameçonnage, qui en fera fermer l'accès (phishing-initiative.fr). <span class="ref">Cybermalveillance.gouv.fr</span></div></div>
+    <div class="right reveal"><button>PHAROS<span class="plus">+</span></button><div class="body">La plateforme du ministère de l'Intérieur pour signaler un contenu ou un site illicite (internet-signalement.gouv.fr). <span class="ref">ANSSI</span></div></div>
+    <div class="right reveal"><button>Info Escroqueries<span class="plus">+</span></button><div class="body">Pour être conseillé en cas d'hameçonnage : 0 805 805 817, numéro gratuit. <span class="ref">Cybermalveillance.gouv.fr</span></div></div>
+    <div class="right reveal"><button>La CNIL<span class="plus">+</span></button><div class="body">Pour notifier une violation de données personnelles, quand elle présente un risque pour les personnes. <span class="ref">RGPD, art. 33</span></div></div>
+  </div>
+</div></section>
+<section id="quiz"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 7</span>
+    <h2>Le quiz final</h2>
+    <p class="lead">Huit questions pour vérifier que tout est bien rentré.</p>
+  </div>
+  <div class="quiz reveal" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+
+<footer id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+    <li>Cybermalveillance.gouv.fr et AMF, « Cybersécurité : méthode clé en main pour sensibiliser les agents des collectivités » : <a href="https://cybermalveillance.gouv.fr/medias/2020/04/250401_GuideCollectivites_SCREEN.pdf" target="_blank" rel="noopener">https://cybermalveillance.gouv.fr/medias/2020/04/250401_GuideCollectivites_SCREEN.pdf</a></li>
+    <li>Cybermalveillance.gouv.fr, mémo « 10 conseils pour gérer vos mots de passe » : <a href="https://www.cybermalveillance.gouv.fr/medias/2019/11/Memo_mots-de-passe.pdf" target="_blank" rel="noopener">https://www.cybermalveillance.gouv.fr/medias/2019/11/Memo_mots-de-passe.pdf</a></li>
+    <li>Cybermalveillance.gouv.fr, mémo « L'hameçonnage » : <a href="https://www.cybermalveillance.gouv.fr/medias/2020/01/Memo_Hameconnage.pdf" target="_blank" rel="noopener">https://www.cybermalveillance.gouv.fr/medias/2020/01/Memo_Hameconnage.pdf</a></li>
+    <li>Cybermalveillance.gouv.fr, fiche réflexe « Hameçonnage » (2026) : <a href="https://www.cybermalveillance.gouv.fr/medias/2026/02/260129_FicheReflexe_Hameconnage.pdf" target="_blank" rel="noopener">https://www.cybermalveillance.gouv.fr/medias/2026/02/260129_FicheReflexe_Hameconnage.pdf</a></li>
+    <li>Cybermalveillance.gouv.fr, mémo « Les rançongiciels » : <a href="https://www.cybermalveillance.gouv.fr/medias/2025/06/210630_Memo_Rancongiciels_SCREEN.pdf" target="_blank" rel="noopener">https://www.cybermalveillance.gouv.fr/medias/2025/06/210630_Memo_Rancongiciels_SCREEN.pdf</a></li>
+    <li>Cybermalveillance.gouv.fr, fiche réflexe « Rançongiciels » pour les professionnels : <a href="https://www.cybermalveillance.gouv.fr/medias/2025/06/260204_FicheReflexe_Rancongiciels_Pro_SCREEN.pdf" target="_blank" rel="noopener">https://www.cybermalveillance.gouv.fr/medias/2025/06/260204_FicheReflexe_Rancongiciels_Pro_SCREEN.pdf</a></li>
+    <li>ANSSI, infographie « Hameçonnage » : <a href="https://cyber.gouv.fr/sites/default/files/document/phishing_hameconnage_infographie_anssi.pdf" target="_blank" rel="noopener">https://cyber.gouv.fr/sites/default/files/document/phishing_hameconnage_infographie_anssi.pdf</a></li>
+    <li>Gendarmerie nationale, « 17Cyber, le réflexe cyber pour tous » : <a href="https://www.gendarmerie.interieur.gouv.fr/gendinfo/actualites/2026/17cyber-le-reflexe-cyber-pour-tous" target="_blank" rel="noopener">https://www.gendarmerie.interieur.gouv.fr/gendinfo/actualites/2026/17cyber-le-reflexe-cyber-pour-tous</a></li>
+    <li>Justice.fr, « Rançongiciel (ransomware) » : <a href="https://www.justice.fr/fiche/rancongiciel-ransomware" target="_blank" rel="noopener">https://www.justice.fr/fiche/rancongiciel-ransomware</a></li>
+    <li>Règlement (UE) 2016/679 (RGPD), article 33, EUR-Lex : <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener">https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679</a></li>
+    <li>Institut national de la consommation, « Comment signaler un mail de phishing ou d'hameçonnage ? avec Cybermalveillance » : <a href="https://www.inc-conso.fr/content/comment-signaler-un-mail-de-phishing-ou-dhameconnage-avec-cybermalveillance" target="_blank" rel="noopener">https://www.inc-conso.fr/content/comment-signaler-un-mail-de-phishing-ou-dhameconnage-avec-cybermalveillance</a></li>
+  </ol>
+
+  <details class="legal" id="mentions">
+    <summary>Mentions légales</summary>
+    <div class="legal-body">
+      <p><b>Éditeur et directeur de la publication :</b> Shams Guettaf, à titre non professionnel. Ses éléments d'identification personnelle ont été communiqués à l'hébergeur.</p>
+      <p><b>Hébergeur :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></p>
+      <p><b>Données personnelles :</b> cette page ne collecte aucune donnée, ne dépose aucun cookie et ne charge aucune ressource extérieure. Les réponses aux jeux restent dans le navigateur. L'hébergeur indique que l'adresse IP des visiteurs d'un site GitHub Pages est enregistrée à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentation GitHub Pages</a>).</p>
+      <p><b>Contenu :</b> document de sensibilisation, qui ne remplace ni les textes officiels ni l'avis d'un juriste. Seuls les textes publiés sur Légifrance font foi. Les liens externes relèvent de la responsabilité de leurs éditeurs.</p>
+      <p class="legal-ref">Mentions établies conformément à l'article 1er-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.</p>
+    </div>
+  </details>
+
+  <div class="bottom">
+    <span>Document mis à jour le 1er décembre 2026 à partir des textes en vigueur à cette date.</span>
+    <a href="#" style="color:inherit">Retour en haut</a>
+  </div>
+</div></footer>
+
+<button id="toTop" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const CFG={"words": ["pour tous les agents", "en clair", "sans jargon", "au quotidien"], "orbit": [], "checkDone": "vos mots de passe suivent les dix conseils.", "game": [{"s": "Je reçois un courriel inattendu avec une pièce jointe : je l'ouvre pour voir ce que c'est.", "v": 0, "e": "Inciter à ouvrir une pièce jointe fait partie des points de contrôle de l'hameçonnage (Cybermalveillance.gouv.fr). En cas de doute, on n'ouvre pas et on contacte l'expéditeur par un autre moyen."}, {"s": "Un « technicien » m'appelle et me demande mon mot de passe pour une maintenance : je le lui donne.", "v": 0, "e": "Un mot de passe ne se communique à personne (Cybermalveillance.gouv.fr). Aucun service informatique légitime n'en a besoin."}, {"s": "J'active la double authentification sur ma messagerie professionnelle.", "v": 1, "e": "C'est recommandé : activer la double authentification dès qu'elle est proposée, et protéger particulièrement la messagerie (Cybermalveillance.gouv.fr)."}, {"s": "Un écran m'annonce que mes fichiers sont chiffrés : je débranche le poste du réseau et j'alerte le service informatique.", "v": 1, "e": "Ce sont les premiers réflexes face à un rançongiciel : débrancher la machine d'internet et du réseau local, puis alerter le support informatique (Cybermalveillance.gouv.fr)."}, {"s": "Pour récupérer les données au plus vite, la collectivité paie la rançon.", "v": 0, "e": "Cybermalveillance.gouv.fr recommande de ne pas payer la rançon et de déposer plainte."}, {"s": "J'utilise le même mot de passe pour ma messagerie et pour le logiciel de paie.", "v": 0, "e": "Il faut un mot de passe différent pour chaque service : si l'un est piraté, les autres restent protégés (Cybermalveillance.gouv.fr)."}, {"s": "Après avoir cliqué sur un lien douteux et saisi mes identifiants, je change immédiatement mon mot de passe et je préviens le service informatique.", "v": 1, "e": "Renouveler immédiatement les identifiants compromis et contacter le service informatique sont les premiers réflexes recommandés par l'ANSSI."}, {"s": "Je supprime vite le message frauduleux pour ne plus le voir, avant de prévenir qui que ce soit.", "v": 0, "e": "Il faut conserver les preuves, et en particulier le message d'hameçonnage reçu (Cybermalveillance.gouv.fr)."}, {"s": "Je change le mot de passe par défaut de l'imprimante réseau à son installation.", "v": 1, "e": "Modifier les mots de passe par défaut fait partie des dix conseils de Cybermalveillance.gouv.fr."}, {"s": "Je signale un SMS frauduleux en le transférant au 33700.", "v": 1, "e": "C'est le numéro de signalement des SMS frauduleux, recommandé avec la plateforme Signal Spam pour les courriels (Cybermalveillance.gouv.fr, cité par l'INC)."}], "quiz": [{"q": "Selon Cybermalveillance.gouv.fr et l'AMF, la plupart des attaques visent :", "o": ["Les serveurs", "L'humain", "Les imprimantes"], "a": 1, "e": "La plupart des attaques ciblent l'humain, d'où l'importance de la sensibilisation des agents."}, {"q": "Un bon mot de passe est :", "o": ["Court et facile à retenir", "Long, varié et différent pour chaque service", "Le même partout pour ne pas l'oublier"], "a": 1, "e": "Long, combinant différents types de caractères, et différent pour chaque service (Cybermalveillance.gouv.fr)."}, {"q": "Quel compte faut-il protéger particulièrement ?", "o": ["La messagerie", "Le compte de la météo", "Aucun en particulier"], "a": 0, "e": "Cybermalveillance.gouv.fr conseille de choisir un mot de passe particulièrement robuste pour la messagerie."}, {"q": "Lequel de ces signes doit alerter dans un courriel ?", "o": ["Un ton alarmant et pressant", "Une signature habituelle", "Un objet clair et attendu"], "a": 0, "e": "Un message racoleur ou alarmant fait partie des sept points de contrôle de l'hameçonnage."}, {"q": "Face à un rançongiciel, le premier geste est de :", "o": ["Payer la rançon", "Débrancher la machine du réseau", "Redémarrer et continuer à travailler"], "a": 1, "e": "Débrancher la machine d'internet et du réseau local, puis alerter le support informatique (Cybermalveillance.gouv.fr)."}, {"q": "Faut-il payer la rançon ?", "o": ["Oui, c'est le plus rapide", "Non, Cybermalveillance.gouv.fr recommande de ne pas payer", "Seulement si elle est faible"], "a": 1, "e": "La recommandation est de ne pas payer la rançon et de déposer plainte."}, {"q": "Quel service public aide les victimes 24 h sur 24 ?", "o": ["17Cyber.gouv.fr", "Le 3919", "Le cadastre"], "a": 0, "e": "17Cyber.gouv.fr, proposé par la Gendarmerie, la Police et Cybermalveillance.gouv.fr."}, {"q": "Si des données personnelles sont touchées, la CNIL doit être notifiée :", "o": ["Dans les 72 heures si possible", "Dans l'année", "Jamais"], "a": 0, "e": "RGPD, article 33 : dans les meilleurs délais et, si possible, 72 heures au plus tard, sauf absence de risque."}], "quizPerfect": "Sans faute. Les pirates vont devoir chercher ailleurs."};
+
+function EXTRA(){
+  const pw=document.getElementById('pwIn');
+  if(pw){const bar=document.getElementById('pwBar'),out=document.getElementById('pwOut');
+    pw.addEventListener('input',()=>{const v=pw.value;let sets=0;
+      if(/[a-z]/.test(v))sets++;if(/[A-Z]/.test(v))sets++;if(/[0-9]/.test(v))sets++;if(/[^A-Za-z0-9]/.test(v))sets++;
+      const score=Math.min(100,v.length*4+sets*10);
+      bar.style.width=score+'%';bar.style.background=score<40?'#e4572e':score<70?'#f3a712':'#1b998b';
+      out.textContent=!v?'Tapez un exemple pour voir le résultat.':v.length+' caractères, '+sets+' type(s) de caractères sur 4. '+(score<40?'Trop court ou trop simple.':score<70?'Mieux, mais allongez-le.':'Long et varié : bonne base. Gardez-le unique pour un seul service.')})}
+  const tips=["Une adresse d'expédition fantaisiste : le nom affiche la mairie, mais le domaine n'a rien à voir.","Un objet très court ou qui cherche à inquiéter.","Un message alarmant, avec un délai très court pour vous presser.","Des fautes de français surprenantes.","Une incitation à cliquer sur un lien.","Une pièce jointe que vous n'attendiez pas, ici une archive .zip."];
+  const found=new Set(),list=document.getElementById('hsList'),cnt=document.getElementById('hsCount');
+  document.querySelectorAll('.hs').forEach(el=>{const act=()=>{const i=+el.dataset.i;if(found.has(i))return;found.add(i);el.classList.add('found');
+      const p=document.createElement('p');p.textContent=tips[i];list.appendChild(p);
+      cnt.textContent=found.size+' / 6 indices trouvés'+(found.size===6?' : bravo, ce message ne vous piégera pas.':'')};
+    el.addEventListener('click',act);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act()}})});
+}
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titre tapé à la machine
+const words=CFG.words;
+let wi=0,ci=0,del=false;const typed=$('#typed');
+(function type(){const w=words[wi];typed.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1800)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}})();
+
+// Pluie de bits
+const bits=$('#bits');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='bit';
+  s.textContent=Math.random()>.5?'1':'0';s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(6+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*12)+'s';bits.appendChild(s)}
+
+// Satellites de l'orbite, placés en cercle
+(function(){const ring=$('.ring');if(!ring)return;ring.innerHTML='';
+  CFG.orbit.forEach((t,i)=>{
+    const a=i*Math.PI/2-Math.PI/2,r=44;const d=document.createElement('div');d.className='sat';
+    d.style.left=(50+r*Math.cos(a))+'%';d.style.top=(50+r*Math.sin(a))+'%';
+    d.innerHTML='<span>'+t+'</span>';ring.appendChild(d)})})();
+
+// Défilement : barre, menu actif, bouton haut, parcours
+const bar=$('#progress'),toTop=$('#toTop'),navLinks=$$('nav a');
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  if(!$('#path'))return;const p=$('#path').getBoundingClientRect(),vh=innerHeight;
+  const ratio=Math.min(1,Math.max(0,(vh*.6-p.top)/p.height));
+  $('#pathFill').style.height=(ratio*100)+'%';
+  $$('#path .step').forEach(st=>st.classList.toggle('lit',st.getBoundingClientRect().top<vh*.6))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('a[href="#mentions"]').forEach(a=>a.addEventListener('click',()=>$('#mentions').open=true));
+
+// Apparition au défilement, compteurs, barres
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.counter').forEach(countUp);
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t)},60)}
+
+// Inclinaison 3D au survol
+if(!reduce)$$('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// Effet d'onde sur les boutons
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
+  const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),650)});
+
+// Détecteur, cartes, accordéon
+$$('.chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('turned')));
+$$('.right button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+
+// Accessibilité clavier et lecteurs d'écran
+function activable(el,role,onAct){el.setAttribute('tabindex','0');el.setAttribute('role',role);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}})}
+$$('.chip').forEach(c=>{const ans=c.querySelector('.ans');ans.id=ans.id||('ans'+Math.random().toString(36).slice(2));
+  c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',ans.id);
+  activable(c,'button',()=>c.click());
+  new MutationObserver(()=>c.setAttribute('aria-expanded',c.classList.contains('open'))).observe(c,{attributes:true,attributeFilter:['class']})});
+$$('.flip').forEach(f=>{const fr=f.querySelector('.front'),bk=f.querySelector('.back');
+  f.setAttribute('aria-label',fr.querySelector('h3').textContent+' : retourner la carte');
+  const sync=()=>{const t=f.classList.contains('turned');f.setAttribute('aria-pressed',t);fr.setAttribute('aria-hidden',t);bk.setAttribute('aria-hidden',!t);bk.setAttribute('aria-live','polite')};
+  activable(f,'button',()=>f.click());sync();
+  new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']})});
+$$('#check .item').forEach(i=>{i.setAttribute('aria-checked','false');
+  i.setAttribute('aria-label',i.querySelector('h3').textContent);
+  activable(i,'checkbox',()=>i.click());
+  new MutationObserver(()=>i.setAttribute('aria-checked',i.classList.contains('done'))).observe(i,{attributes:true,attributeFilter:['class']})});
+$$('.right button').forEach(b=>{const body=b.nextElementSibling;body.id='r'+Math.random().toString(36).slice(2);
+  b.setAttribute('aria-controls',body.id);b.setAttribute('aria-expanded','false');
+  b.querySelector('.plus').setAttribute('aria-hidden','true');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.parentElement.classList.contains('open')))});
+$$('.ring,.orbit-zone').forEach(e=>e.setAttribute('aria-hidden','true'));
+
+// Check-list
+const items=$$('#check .item');
+items.forEach(i=>i.addEventListener('click',()=>{i.classList.toggle('done');
+  const p=Math.round(items.filter(x=>x.classList.contains('done')).length/items.length*100);
+  $('#meterBar').style.width=p+'%';
+  $('#meterLabel').textContent=p+' % de la check-list cochée'+(p===100?' : '+CFG.checkDone:'')}));
+
+// Jeu peut / ne peut pas
+const G=CFG.game||[];
+let gi=0,gs=0;
+function gRender(){const it=G[gi];$('#gCount').textContent=`Affirmation ${gi+1} sur ${G.length}`;
+  const st=$('#gStmt');st.classList.add('out');
+  setTimeout(()=>{st.textContent=it.s;st.classList.remove('out')},200);
+  $$('.gbtn').forEach(b=>b.disabled=false);$('#gFeed').className='gfeed';$('#gNext').style.display='none'}
+if(G.length){$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{const it=G[gi],ok=(+b.dataset.v===it.v);
+  if(ok)gs++;$('#gScore').textContent='Bonnes réponses : '+gs;
+  $$('.gbtn').forEach(x=>x.disabled=true);
+  const f=$('#gFeed');f.innerHTML=(ok?'<b>Bien vu.</b> ':'<b>Raté.</b> ')+it.e;f.className='gfeed show';
+  const d=document.createElement('div');d.textContent=it.s;$(it.v?'#pileCan':'#pileCannot').appendChild(d);
+  const n=$('#gNext');n.style.display='inline-flex';setTimeout(()=>n.focus(),50);
+  if(gi===G.length-1){n.textContent='Rejouer';n.onclick=()=>{gi=0;gs=0;$('#gScore').textContent='Bonnes réponses : 0';$('#pileCan').innerHTML='';$('#pileCannot').innerHTML='';n.textContent='Suivante';gRender()}}
+  else n.onclick=()=>{gi++;gRender();setTimeout(()=>$('.gbtn.can').focus(),250)}}));
+gRender();}
+
+// Quiz final
+const Q=CFG.quiz;
+let qi=0,score=0;const box=$('#quizBox');
+function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+  for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
+    s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
+    box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+function render(){
+  if(qi>=Q.length){box.innerHTML=`<div class="score"><div class="big">${score}/${Q.length}</div><p>${score===Q.length?CFG.quizPerfect:score>=Q.length-2?"Très bien, les bases sont solides.":"Un petit tour dans les chapitres et ce sera parfait."}</p><button class="btn" id="replay">Rejouer</button></div>`;
+    $('#replay').onclick=()=>{qi=0;score=0;render()};if(score>=Q.length-2&&!reduce)confetti();return}
+  const it=Q[qi];
+  box.innerHTML=`<div class="q-head"><span>Question ${qi+1} sur ${Q.length}</span><span>Score : ${score}</span></div><div class="q-bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="q-text">${it.q}</div><div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="explain"></div><button class="btn" style="display:none">Question suivante</button>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    box.querySelectorAll('.opt')[it.a].classList.add('good');
+    if(i===it.a)score++;else b.classList.add('bad');
+    const ex=box.querySelector('.explain');ex.className='explain show';ex.innerHTML=(i===it.a?'<b>Exact.</b> ':'<b>Pas tout à fait.</b> ')+it.e;
+    const n=box.querySelector('.btn');n.style.display='inline-flex';n.onclick=()=>{qi++;render();const f=box.querySelector('.opt');if(f)f.focus()};n.focus()}))}
+render();
+
+if(window.EXTRA)EXTRA();
+
+</script>
+</body>
+</html>
