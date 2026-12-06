@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://shamsetdean.github.io/cybersecurite/og-image.png">
 <style>
   :root{
-    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --ink:#14213d; --paper:#fbf8f1; --accent:#b0380c; --teal:#1b998b;
     --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
     --navh:52px; --radius:18px;
   }
@@ -319,6 +319,10 @@
   .mail-score div{display:grid;gap:8px;margin-top:10px;font-weight:400}
   .mail-score div p{background:var(--white);border-left:5px solid var(--accent);padding:10px 14px;border-radius:8px;animation:fadeup .35s}
 
+
+/* Accessibilité (RGAA, critère 3.3) : contrastes renforcés sur fond clair */
+.tl,.back,.lvl,.badge,.home{--teal:#0f766e}
+.tl{--gold:#a16207}
 </style>
 </head>
 <body>
@@ -354,7 +358,7 @@
         Commencer la visite
       </a>
     </div>
-    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><g class="swing"><path d="M32 0 V20" stroke="#f3a712" stroke-width="1.6" stroke-linecap="round"/><path d="M32 20 v9 a5.5 5.5 0 0 1 -11 0 l3 2" fill="none" stroke="#f3a712" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="bob"><rect class="draw" x="10" y="36" width="44" height="24" rx="3" fill="#183a52" stroke="#f3a712" stroke-width="2.2" stroke-linejoin="round"/><path class="draw" d="M10.5 37.5 L32 51 L53.5 37.5" fill="none" stroke="#f3a712" stroke-width="2.2" stroke-linejoin="round"/><g class="pop"><circle cx="50" cy="38" r="6" fill="#e4572e"/><path d="M50 35 v3.5" stroke="#fbf8f1" stroke-width="1.8" stroke-linecap="round"/><circle cx="50" cy="41" r=".9" fill="#fbf8f1"/></g></g></svg></div>
+    <div class="shield-box" aria-hidden="true"><svg class="shield hero-ico" viewBox="0 0 64 64"><g class="swing"><path d="M32 0 V20" stroke="#f3a712" stroke-width="1.6" stroke-linecap="round"/><path d="M32 20 v9 a5.5 5.5 0 0 1 -11 0 l3 2" fill="none" stroke="#f3a712" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="bob"><rect class="draw" x="10" y="36" width="44" height="24" rx="3" fill="#183a52" stroke="#f3a712" stroke-width="2.2" stroke-linejoin="round"/><path class="draw" d="M10.5 37.5 L32 51 L53.5 37.5" fill="none" stroke="#f3a712" stroke-width="2.2" stroke-linejoin="round"/><g class="pop"><circle cx="50" cy="38" r="6" fill="#b0380c"/><path d="M50 35 v3.5" stroke="#fbf8f1" stroke-width="1.8" stroke-linecap="round"/><circle cx="50" cy="41" r=".9" fill="#fbf8f1"/></g></g></svg></div>
   </div>
   <div class="scroll-hint" aria-hidden="true"></div>
 </header>
@@ -537,7 +541,7 @@ function EXTRA(){
     pw.addEventListener('input',()=>{const v=pw.value;let sets=0;
       if(/[a-z]/.test(v))sets++;if(/[A-Z]/.test(v))sets++;if(/[0-9]/.test(v))sets++;if(/[^A-Za-z0-9]/.test(v))sets++;
       const score=Math.min(100,v.length*4+sets*10);
-      bar.style.width=score+'%';bar.style.background=score<40?'#e4572e':score<70?'#f3a712':'#1b998b';
+      bar.style.width=score+'%';bar.style.background=score<40?'#b0380c':score<70?'#f3a712':'#1b998b';
       out.textContent=!v?'Tapez un exemple pour voir le résultat.':v.length+' caractères, '+sets+' type(s) de caractères sur 4. '+(score<40?'Trop court ou trop simple.':score<70?'Mieux, mais allongez-le.':'Long et varié : bonne base. Gardez-le unique pour un seul service.')})}
   const tips=["Une adresse d'expédition fantaisiste : le nom affiche la mairie, mais le domaine n'a rien à voir.","Un objet très court ou qui cherche à inquiéter.","Un message alarmant, avec un délai très court pour vous presser.","Des fautes de français surprenantes.","Une incitation à cliquer sur un lien.","Une pièce jointe que vous n'attendiez pas, ici une archive .zip."];
   const found=new Set(),list=document.getElementById('hsList'),cnt=document.getElementById('hsCount');
@@ -669,7 +673,7 @@ gRender();}
 // Quiz final
 const Q=CFG.quiz;
 let qi=0,score=0;const box=$('#quizBox');
-function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+function confetti(){const c=['#b0380c','#f3a712','#1b998b','#14213d'];
   for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
     s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
     box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
